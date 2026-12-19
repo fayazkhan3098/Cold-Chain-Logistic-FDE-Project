@@ -1,0 +1,13 @@
+# 1. Confirm your OS version (needed for Microsoft's repo URL)
+. /etc/os-release && echo "$ID $VERSION_ID"
+
+# 2. Install unixODBC + Microsoft's signing key & repo (Ubuntu example; check Microsoft Learn if Debian)
+sudo apt-get update
+sudo apt-get install -y curl gpg unixodbc unixodbc-dev
+
+curl -fsSL https://packages.microsoft.com/keys/microsoft.asc | sudo gpg --dearmor -o /usr/share/keyrings/microsoft-prod.gpg
+echo "deb [arch=amd64,arm64,signed-by=/usr/share/keyrings/microsoft-prod.gpg] https://packages.microsoft.com/ubuntu/$(. /etc/os-release && echo "$VERSION_ID")/prod $(. /etc/os-release && echo "$VERSION_CODENAME") main" | sudo tee /etc/apt/sources.list.d/mssql-release.list
+
+# 3. Install ODBC Driver 18 for SQL Server
+sudo apt-get update
+sudo ACCEPT_EULA=Y apt-get install -y msodbcsql18
