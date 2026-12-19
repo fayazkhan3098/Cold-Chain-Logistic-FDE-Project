@@ -1,4 +1,5 @@
-# Ingesting data
+# Phase 0
+## Ingesting data
 
 - Download dataset from '/workspaces/Cold-Chain-Logistic-FDE-Project/data/source/data.txt'
 - Create EC2 Instance > docker container > mrc.microsoft.com/mssql/server:2022-latest
@@ -7,3 +8,51 @@
 - install the requirments : {pip install -r requirements.txt}
 
 - ingest legacy data to mssql - python /workspaces/Cold-Chain-Logistic-FDE-Project/scripts/Ingest_legacy_data.py
+
+## CONNECTING TO THE DATA    
+- Recommendations to use VS code extension: "MSSQL extension" by Microsoft
+- Instruction to create a connection 
+Click on icon that looks like server or refrigarator, not the one with cylinder
+
+Add connection
+
+Fill the below :
+
+Profile Name: legacy-mssql
+Server name*: localhost
+Port: 1433
+Trust server certificate: Check this box / turn it ON (Crucial for Docker)
+Authentication type*: SQL Login
+User name*: sa
+Password*: FdeEnterprisePass123!
+Save Password: Check this box
+Database name: Type master (or leave it on "Select a database")
+Encrypt: Change this from Mandatory to Optional (or False)
+
+- create a new temporary file in memory : CTRL + N  --> it wil be a plain text currently click on plain text
+
+## instruction for Ec2 instance > datbase
+- Instance type : c7i-flex.large
+- storage : 30 gb
+- ubuntu (linux)
+- Security group > attach the security while creating ec2 instance
+- Launch instance
+- SSH using .pem file from your system
+- install the docker
+
+docker run -v mssql_data:/var/opt/mssql \
+  -e "ACCEPT_EULA=Y" \
+  -e "MSSQL_SA_PASSWORD=FdeEnterprisePass123!" \
+  -p 1433:1433 \
+  --name legacy-mssql \
+  -d mcr.microsoft.com/mssql/server:2022-latest
+
+- copy the ip address of the ec2 (public)
+
+
+
+# Phase 1
+
+## SOP Ingestion 
+
+- https://app.pinecone.io/ --> Get API Key from here.
