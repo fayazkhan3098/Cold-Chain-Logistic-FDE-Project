@@ -1,0 +1,9 @@
+SELECT Count(*) AS total_rows from dbo.TBL_SC_FLEET_HIST_RAW;
+
+Select top 100 * from dbo.TBL_SC_FLEET_HIST_RAW;
+
+Select s.name, t.name from sys.tables as t inner join sys.schemas as s on t.schema_id = s.schema_id 
+
+SELECT TOP 5 * FROM FDE_VIEWS.VW_ACTIVE_FLEET;
+
+SELECT TOP 5 * FROM dbo.TBL_SC_FLEET_HIST_RAW;
